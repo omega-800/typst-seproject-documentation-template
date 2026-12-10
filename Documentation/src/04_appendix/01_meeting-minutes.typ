@@ -1,0 +1,7 @@
+#import "../custom.typ": *
+
+== Meeting Minutes
+
+#instructions[
+  Add your meeting minutes here. As usual, try to keep them short and concise.
+]
