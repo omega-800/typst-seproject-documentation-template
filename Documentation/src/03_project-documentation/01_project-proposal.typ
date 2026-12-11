@@ -49,7 +49,7 @@
   ]
 
   #table(
-    columns: (auto, 1fr),
+    columns: 2,
     align: (center, left),
     stroke: 0.5pt,
     [XO], [Slot available online],

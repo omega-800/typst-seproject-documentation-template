@@ -3,7 +3,7 @@ result
 .pre-commit-config.yaml
 
 /Documentation/out/
-/Documentation/latexdiff-base/
+/Documentation/gitdiff-base/
 /Documentation/gitDescription.tmp
 /Documentation/src/**/*.aux
 /Documentation/src/**/*.gz

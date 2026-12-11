@@ -1,21 +1,13 @@
 // Top-level .typ file for the standalone project proposal
 // (c) Georgiy Shevoroshkin 2026
 
-\documentclass[11pt, a4paper]{article}
+#import "custom.typ": *
 
-\input{custom}
+#text(size: 26pt)[Project Proposal]
 
-% \title{Project Proposal}
+#v(0.5cm)
 
-\begin{document}
+Date: #datetime.today().display("[day].[month].[year]") \
+Git Version: #git-description
 
-\noindent {\Huge Project Proposal}
-
-\vspace{0.5cm}
-
-\noindent Date: \DTMnow \\
-\noindent Git Version: \gitDescription
-
-\input{03_project-documentation/01_project-proposal}
-
-\end{document}
+#include "03_project-documentation/01_project-proposal.typ"

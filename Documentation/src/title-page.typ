@@ -15,7 +15,7 @@
     #image("resources/se-project-logo.png", height: 5cm)
     #v(.5cm)
     Version: XX.XX \
-    Date: 2026-12-11 \
+    Date: #datetime.today().display("[day].[month].[year]") \
     Git Version: #git-description
     #v(.5cm)
     #table(

@@ -21,11 +21,12 @@
 
 
 // Uncomment the following to make instructions appear in coloured boxes
-// #let instructions = it => box(stroke: green)[
-//   Instructions
-//
-//   #it
-// ]
+// #let instructions = it => block(stroke: green + 2pt, grid(
+//   box(fill: green, width: 100%, inset: (y: .5em, x: 1em),
+//     text(white)[Instructions]
+//   ),
+//   box(fill: green.lighten(60%), width: 100%, inset: 1em, it),
+// ))
 
 // Uncomment the following to make instructions appear in colour.
 // #let instructions = text.with(fill: blue)
