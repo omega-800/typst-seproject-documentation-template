@@ -1,0 +1,62 @@
+# GitLab CI configuration to build PDFs from typst sources and Diffs of these.
+# (c) Georgiy Shevoroshkin 2021
+
+image: TODO
+
+before_script:
+  - git --version
+  - typst --version
+  - typst-diff --help || true
+  # Check the current output from git-describe that may be added to the document
+  - git describe --exclude "typstdiff-base" --always --long --dirty --broken
+
+stages:
+  - build
+  - diff
+
+build_doc:
+  stage: build
+  # when: manual
+  script:
+    - cd Documentation
+    - make doc
+    - cd ..
+  artifacts:
+    paths:
+      - Documentation/out/*.pdf
+
+build_doc_diff:
+  stage: diff
+  needs: ["build_doc"]
+  script:
+    - cd Documentation
+    - make doc_diff
+    - cd ..
+  artifacts:
+    paths:
+      - Documentation/out/*.pdf
+
+build_proposal:
+  stage: build
+  # when: manual
+  script:
+    - cd Documentation
+    - make proposal
+    - cd ..
+  artifacts:
+    paths:
+      - Documentation/out/*.pdf
+
+# The following job duplicates the functionality of the previous ones, just in case one in confident that everything works and would like to build everything in one job to save time and resources  
+build_proposal_doc_diff:
+  stage: build
+  when: manual
+  script:
+    - cd Documentation
+    - make proposal
+    - make doc
+    - make doc_diff
+    - cd ..
+  artifacts:
+    paths:
+      - Documentation/out/*.pdf
