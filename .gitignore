@@ -4,6 +4,7 @@ result
 
 /Documentation/out/
 /Documentation/typstdiff-base/
+/Documentation/**/gitDescription.tmp
 /Documentation/src/**/*.aux
 /Documentation/src/**/*.gz
 /Documentation/src/**/*.log
