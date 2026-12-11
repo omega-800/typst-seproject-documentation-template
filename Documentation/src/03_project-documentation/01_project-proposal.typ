@@ -2,7 +2,7 @@
 
 #set heading(outlined: false)
 
-*Project name:* XXX
+*Project name:* #project-name
 
 #instructions[
   #set par(first-line-indent: 0pt)
@@ -12,12 +12,13 @@
 
 ==== Team Members
 
-+ FirstName LastName (#link("mailto:firstName.lastName@ost.ch", "firstName.lastName@ost.ch"))
-+ FirstName LastName (#link("mailto:firstName.lastName@ost.ch", "firstName.lastName@ost.ch"))
-+ FirstName LastName (#link("mailto:firstName.lastName@ost.ch", "firstName.lastName@ost.ch"))
-+ FirstName LastName (#link("mailto:firstName.lastName@ost.ch", "firstName.lastName@ost.ch"))
-+ FirstName LastName (#link("mailto:firstName.lastName@ost.ch", "firstName.lastName@ost.ch"))
-+ FirstName LastName (#link("mailto:firstName.lastName@ost.ch", "firstName.lastName@ost.ch"))
+#(
+  authors
+    .map(a => [
+      + #a.name (#link("mailto:" + a.email, a.email))
+    ])
+    .join()
+)
 
 ==== Availabilities
 

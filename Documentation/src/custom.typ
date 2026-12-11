@@ -1,6 +1,11 @@
 // File containing the commands and definitions
 // that are used throughout this project.
 
+#let authors = (
+  (name: "Georgiy Shevoroshkin", email: "georgiy.shevoroshkin@ost.ch"),
+)
+#let project-name = "XXX"
+
 // Custom commands
 
 #let todo = it => box(fill: red.transparentize(80%))[
