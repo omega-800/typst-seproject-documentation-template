@@ -3,8 +3,7 @@ result
 .pre-commit-config.yaml
 
 /Documentation/out/
-/Documentation/gitdiff-base/
-/Documentation/gitDescription.tmp
+/Documentation/typstdiff-base/
 /Documentation/src/**/*.aux
 /Documentation/src/**/*.gz
 /Documentation/src/**/*.log

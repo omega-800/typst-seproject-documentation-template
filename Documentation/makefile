@@ -4,7 +4,7 @@
 # Tested with the typst snapshot in flake.nix
 
 gitDescription:
-	git describe --exclude "typstdiff-base" --always --long --dirty --broken > gitDescription.tmp
+	git describe --exclude "typstdiff-base" --always --long --dirty --broken > src/gitDescription.tmp
 
 out:
 	mkdir -p out
@@ -18,25 +18,20 @@ proposal: out gitDescription
 gitDiffDescription:
 	# Note the double $ are needed to escape the $ within a makefile.
 	# Use only one $ when running the following command in the shell.
-	printf "%s (diff with %s)" $$(git describe --exclude "typstdiff-base" --always --long --dirty --broken) $$(git describe  --exclude "typstdiff-base" --always --long typstdiff-base) > gitDescription.tmp
+	printf "%s (diff with %s)" $$(git describe --exclude "typstdiff-base" --always --long --dirty --broken) $$(git describe  --exclude "typstdiff-base" --always --long typstdiff-base) > src/gitDescription.tmp
 
 doc_diff: gitDiffDescription
 	rm -rf typstdiff-base
 	mkdir typstdiff-base
 	git archive --format=tar typstdiff-base | (cd typstdiff-base && tar xf -)
-	# Note: Change to the base directory before running latexdiff. Otherwise the .sty files cannot be found.
-	# Note: In the makefile, each command is executed in a sub-process shell. Therefore, one needs to chain `cd` using `&&` or `;` into one command.
-	# Note: The `-` prefix instructs make to ignore the exit code of the command. The exit code of the following command is ignored since latexdiff and pdflatex do not work well together. Pdflatex generates an error, but is still able to generate the document. 
-	-cd typstdiff-base/src && \
-		latexdiff -V --flatten main.tex  ../../src/main.tex > diff.tex && \
-		latexmk -outdir=../../out -cd -interaction=batchmode -pdf -f diff.tex
+	typst-diff src/main.typ typstdiff-base/src/main.typ -o out/diff.pdf
 
 all: proposal doc doc_diff
 
 clean:
 	rm -rf out
 	rm -rf typstdiff-base
-	rm gitDescription.tmp
+	rm src/gitDescription.tmp
 
 # Can be used locally as e.g. make docker-doc or make docker-proposal, ... 
 docker-%:

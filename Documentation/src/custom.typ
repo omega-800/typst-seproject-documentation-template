@@ -35,7 +35,7 @@
 // https://blog.wxm.be/2013/08/20/automated-git-commit-number-in-latex.html
 // Note that the file that is included needs to be generated before the document is built.
 // Refer to the makefile for further details.
-#let git-description = read("../gitDescription.tmp")
+#let git-description = read("gitDescription.tmp")
 
 #let offset-for(part) = {
   query(heading.where(level: 2))

@@ -54,12 +54,28 @@
           };
         })
       );
-      mkApp = drv: {
-        type = "app";
-        program = "${drv}${drv.passthru.exePath or "/bin/${drv.pname or drv.name}"}";
-      };
     in
     {
+      packages = eachSystem (pkgs: {
+        typst-diff =
+          let
+            pname = "typst-diff";
+            version = "0.1.0";
+            src = pkgs.fetchFromGitHub {
+              owner = "alexanderkoller";
+              repo = pname;
+              rev = "f941929c0f080da5edeca9d573faf7ff042316f7";
+              hash = "sha256-brbsEvhTITI6h7UQNMGhdrLo6dnC7CBuVK8dKIcq/oo=";
+            };
+          in
+          pkgs.rustPlatform.buildRustPackage {
+            inherit pname version src;
+            cargoHash = "sha256-/wFvQCOEaZ1ByWXQLJ5MztWn4BOm+ja7wFm8I0xqBkU=";
+            doCheck = false;
+            nativeBuildInputs = [ pkgs.pkg-config ];
+            buildInputs = [ pkgs.openssl ];
+          };
+      });
 
       devShells = eachSystem (
         pkgs:
@@ -75,6 +91,7 @@
               typstyle
               zathura
               gnumake
+              self.packages.${pkgs.stdenv.hostPlatform.system}.typst-diff
             ];
           };
         }
@@ -82,7 +99,6 @@
 
       checks = eachSystem (pkgs: {
         pre-commit-check = pre-commit-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
-          # TODO: filter src
           src = ./.;
           hooks = {
             treefmt = {
