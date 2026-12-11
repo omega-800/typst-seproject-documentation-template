@@ -10,10 +10,10 @@ out:
 	mkdir -p out
 
 doc: out gitDescription
-	 typst compile src/main.typ out/main.pdf
+	typst compile --root . src/main.typ out/main.pdf
 
 proposal: out gitDescription
-	typst compile src/project-proposal-standalone.typ out/project-proposal-standalone.pdf
+	typst compile --root . src/project-proposal-standalone.typ out/project-proposal-standalone.pdf
 
 gitDiffDescription:
 	# Note the double $ are needed to escape the $ within a makefile.

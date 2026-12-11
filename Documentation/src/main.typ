@@ -7,6 +7,18 @@
 #let authors = ["Georgiy Shevoroshkin"]
 #set document()
 
+#include "title-page.typ"
+#page[
+  #set align(horizon)
+  #outline(title: "Contents")
+]
+#include "instructions.typ"
+
+
+#context {
+  counter(heading).update(0)
+}
+
 = Management Summary
 
 #include "./01_management-summary/management-summary.typ"

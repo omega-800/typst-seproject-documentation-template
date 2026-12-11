@@ -5,18 +5,12 @@
 #instructions[
   List all sources (books, articles, websites, and interviews) used to create
   this document.
+
+  You can either use the modern #link("https://github.com/typst/hayagriva/blob/main/docs/file-format.md", "Hayagriva")
+  `.yaml/.yml` file format or the legacy BibLaTeX `.bib` file format.
 ]
+// yaml
+#bibliography("bibliography.yaml", title: none)
 
-\begingroup
-
-% Row 10 disables automatic chapter name generation by "thebibliography"
-\renewcommand{\chapter}[2]{}
-
-\begin{thebibliography}{}
-
-\bibitem{larman2004}
-Craig Larman (2004) \emph{Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development (3rd Edition)}, Prentice Hall PTR
-
-\end{thebibliography}
-
-\endgroup
+// bib
+// #bibliography("bibliography.bib", title: none)

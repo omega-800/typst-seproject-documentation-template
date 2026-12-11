@@ -8,14 +8,13 @@
   + In addition to recommending a rough structure for your project
     documentation, this template also contains instructions related to the
     content and execution your project. Instructional text is typeset within
-    the \LaTeX\ \texttt{instructions} command defined in \texttt{custom.tex}.
+    the typst `instructions` command defined in `custom.typ`.
     Make sure that your final submission does not contain any instructional
     texts.
-  + The basic defaults that \LaTeX\ provides have been used whenever possible
-    in order to keep the template as simple as possible for beginners. One can
-    do better. \LaTeX\ also provides additional features such as glossaries,
+  + The look of the LaTeX template provided in the course was emulated. One can
+    do better. Typst also provides additional features such as glossaries,
     abbreviation lists and indexes that you may find useful. Feel free to
     customise the typesetting and content of this document as per your
     requirements, tastes and wishes as you progress with the project.
-  + Here is an example of a bibliography reference: \cite{larman2004}
+  + Here is an example of a bibliography reference: @larman2004
 ]

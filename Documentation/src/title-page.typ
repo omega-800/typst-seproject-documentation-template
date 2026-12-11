@@ -1,52 +1,38 @@
-\begin{titlepage}
+#import "./custom.typ": *
 
-\begin{center}
+#page(numbering: none, margin: 2.75cm)[
+  #align(center + horizon)[
+    #box(stroke: 0.6pt, inset: .8em)[
+      #text(size: 26pt)[Documentation Template]
+    ]
 
-\fbox{\Huge Documentation Template}
+    #text(size: 16pt)[SE Project\ Documentation]
 
-\vspace{1 cm}
+    #text(size: 26pt)[ProjectName]
 
-{\Large SE Project \\ Documentation} \\
-
-\vspace{0.5cm}
-
-{\Huge ProjectName}
-
-\vspace{0.5cm}
-
-Semester: Spring 20XX
-
-\vspace{1 cm}
-
-% TODO: Create a logo that is less ugly
-\includegraphics[height=5cm]{resources/se-project-logo.png}
-
-\vspace{1 cm}
-
-Version: XX.XX \\
-Date: \DTMnow \\
-Git Version: \gitDescription
-\vspace{1 cm}
-
-\begin{tabular}{rl}
-\textbf{Project Team:}    & FirstName LastName \\
-& FirstName LastName \\
-& FirstName LastName \\
-& FirstName LastName \\
-& FirstName LastName \\
-& FirstName LastName \\
-&                    \\
-\textbf{Project Advisor:} & FirstName LastName
-\end{tabular}
-
-\vfill
-
-% \includegraphics[height=2cm]{resources/ost-logo.png}\\
-
-\vspace{1cm}
-School of Computer Science\\
-OST Eastern Switzerland University of Applied Sciences
-
-\end{center}
-
-\end{titlepage}
+    Semester: Spring 20XX
+    #v(.5cm)
+    #image("resources/se-project-logo.png", height: 5cm)
+    #v(.5cm)
+    Version: XX.XX \
+    Date: 2026-12-11 \
+    Git Version: #git-description
+    #v(.5cm)
+    #table(
+      columns: (auto, auto),
+      align: (right, left),
+      stroke: none,
+      [*Project Team:*], [FirstName LastName],
+      [], [FirstName LastName],
+      [], [FirstName LastName],
+      [], [FirstName LastName],
+      [], [FirstName LastName],
+      [], [FirstName LastName],
+      [], [],
+      [*Project Advisor:*], [FirstName LastName],
+    )
+    #v(1cm)
+    School of Computer Science \
+    OST Eastern Switzerland University of Applied Sciences
+  ]
+]

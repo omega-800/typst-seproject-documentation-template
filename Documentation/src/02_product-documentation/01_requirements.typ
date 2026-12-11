@@ -20,7 +20,7 @@
   - Use case descriptions in the brief, casual, or fully-dressed format
     (depending on the level of detail required at the current phase of the
     project) for the SUD.
-  - Tip: Use identifiers such as \`UC1', \`UC2', ... as references for your use
+  - Tip: Use identifiers such as 'UC1', 'UC2', ... as references for your use
     cases.
 ]
 
@@ -32,6 +32,6 @@
   - Try to concentrate on the NFRs that are most relevant or special to the SUD.
   - Make sure that your NFRs are verifiable (acceptance criteria).
   - Document how and when you plan to verify your stated NFRs.
-  - TIP: Use identifiers such as \`NFR1', \`NFR2', ... as references for your
+  - TIP: Use identifiers such as 'NFR1', 'NFR2', ... as references for your
     NFRs.
 ]
