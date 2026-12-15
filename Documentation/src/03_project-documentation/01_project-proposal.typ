@@ -23,31 +23,53 @@
 ==== Availabilities
 
 #table(
-  columns: 6,
+  columns: (auto, ..(2.5em,) * 5),
   align: center,
   stroke: 0.5pt,
   fill: (x, y) => if y == 5 or y == 10 or y == 11 {
     rgb("#EFEFEF")
   },
-  [Time slot], [Mon], [Tue], [Wed], [Thu], [Fri],
-  [08h00-09h00], [XR], [XR], [XR], [XR], [XR],
-  [09h00-10h00], [XR], [XR], [XR], [XR], [XR],
-  [10h00-11h00], [XR], [XR], [XR], [XR], [XR],
-  [11h00-12h00], [XR], [XR], [XR], [XR], [XR],
-  [12h00-13h00], [XR], [XR], [XR], [XR], [XR],
-  [13h00-14h00], [XR], [XR], [XR], [XR], [XR],
-  [14h00-15h00], [XR], [XR], [XR], [XR], [XR],
-  [15h00-16h00], [XR], [XR], [XR], [XR], [XR],
-  [16h00-17h00], [XR], [XR], [XR], [XR], [XR],
-  [17h00-18h00], [XR], [XR], [XR], [XR], [XR],
-  [18h00-19h00], [XR], [XR], [XR], [XR], [XR],
+  [Time slot], [Mon],
+  [Tue], [Wed],
+  [Thu], [Fri],
+  [08h00-09h00], [XR],
+  [XR], [XR],
+  [XR], [XR],
+  [09h00-10h00], [XR],
+  [XR], [XR],
+  [XR], [XR],
+  [10h00-11h00], [XR],
+  [XR], [XR],
+  [XR], [XR],
+  [11h00-12h00], [XR],
+  [XR], [XR],
+  [XR], [XR],
+  [12h00-13h00], [XR],
+  [XR], [XR],
+  [XR], [XR],
+  [13h00-14h00], [XR],
+  [XR], [XR],
+  [XR], [XR],
+  [14h00-15h00], [XR],
+  [XR], [XR],
+  [XR], [XR],
+  [15h00-16h00], [XR],
+  [XR], [XR],
+  [XR], [XR],
+  [16h00-17h00], [XR],
+  [XR], [XR],
+  [XR], [XR],
+  [17h00-18h00], [XR],
+  [XR], [XR],
+  [XR], [XR],
+  [18h00-19h00], [XR],
+  [XR], [XR],
+  [XR], [XR],
 )
 
 #instructions[
-  #par(first-line-indent: 0pt)[
-    Please mark ALL time slots during which every team member can attend review
-    meetings.
-  ]
+  Please mark ALL time slots during which every team member can attend review
+  meetings.
 
   #table(
     columns: 2,
@@ -73,7 +95,6 @@
 ==== Vision
 
 #instructions[
-  #set par(first-line-indent: 0pt)
   A short (1-2 paragraph) description of your project idea: the problem you
   want to solve, for whom, and why you think that this is important.
 ]
@@ -81,7 +102,6 @@
 ==== Proposed Realisation
 
 #instructions[
-  #set par(first-line-indent: 0pt)
   A short (1 paragraph) description of the technologies, languages and
   frameworks that you plan to use to realise your project. Your choices at
   this point are not binding, but need to be plausible.

@@ -4,8 +4,7 @@
 
 #instructions[
   List all sources (books, articles, websites, and interviews) used to create
-  this document.
-
+  this document. \
   You can either use the modern #link("https://github.com/typst/hayagriva/blob/main/docs/file-format.md", "Hayagriva")
   `.yaml/.yml` file format or the legacy BibLaTeX `.bib` file format.
 ]

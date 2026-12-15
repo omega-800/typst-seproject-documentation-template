@@ -7,7 +7,6 @@
   SEP1 module.
 ]
 
-
 === Functional Requirements
 
 #instructions[

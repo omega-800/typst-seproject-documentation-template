@@ -3,10 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nix-github-actions = {
-      url = "github:nix-community/nix-github-actions";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     pre-commit-hooks = {
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -20,7 +16,6 @@
   outputs =
     {
       nixpkgs,
-      nix-github-actions,
       pre-commit-hooks,
       treefmt-nix,
       self,
@@ -85,7 +80,9 @@
         {
           default = pkgs.mkShellNoCC {
             buildInputs = pre-commit-check.enabledPackages;
-            inherit (pre-commit-check) shellHook;
+            shellHook = pre-commit-check.shellHook + ''
+              unset SOURCE_DATE_EPOCH
+            '';
             packages = with pkgs; [
               typst
               typstyle
@@ -93,6 +90,7 @@
               gnumake
               self.packages.${pkgs.stdenv.hostPlatform.system}.typst-diff
             ];
+
           };
         }
       );
@@ -110,16 +108,5 @@
       });
 
       formatter = eachSystem (pkgs: treefmt.${pkgs.stdenv.hostPlatform.system}.config.build.wrapper);
-
-      githubActions = nix-github-actions.lib.mkGithubMatrix {
-        checks =
-          let
-            onlySupported = nixpkgs.lib.getAttrs [
-              "x86_64-linux"
-              "aarch64-darwin"
-            ];
-          in
-          (onlySupported self.checks) // (onlySupported self.packages);
-      };
     };
 }

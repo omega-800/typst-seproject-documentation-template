@@ -22,10 +22,9 @@
       columns: (auto, auto),
       align: (right, left),
       stroke: none,
-      [*Project Team:*], [FirstName LastName],
-      ..authors.map(n => ([], [#n])).join(),
-      [], [FirstName LastName],
-      [], [],
+      [*Project Team:*],
+      ..authors.map(n => ([#n.name], [])).join(),
+      [],
       [*Project Advisor:*], [FirstName LastName],
     )
     #v(1cm)
